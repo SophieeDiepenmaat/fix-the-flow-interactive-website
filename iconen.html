@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="nl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gemeenteniconen | Iconen</title>
+        
+        <!-- Gezamenlijke stylesheet -->
+        <link rel="stylesheet" href="https://sophieediepenmaat.github.io/look-and-feel-styleguide/styleguide.css">
+
+        <!-- Algemene styling eigen website -->
+        <link rel="stylesheet" href="styles/style.css">
+
+        <!-- Styling iconenpagina -->
+        <link rel="stylesheet" href="styles/iconen-pagina.css">
+        
+       <!-- Material Symbols: pijltjes, zoekicoon, sluitknop en iconen voor de featurekaarten -->
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=accessibility,arrow_forward,close,code,handshake,keyboard_arrow_down,search,verified">
+        
+        <link rel="icon" href="assets/logo.svg">
+        <script defer src="scripts/script.js"></script>
+    </head>
+
+    <body>
+        <a href="#main-content" class="skip-link">Ga naar inhoud</a>
+        <header>
+            <a href="index.html"><img  class="logo" src="assets/logo.svg" alt="Gemeenteniconen - naar de homepagina"></a>
+            <nav class="nav">
+                <ul>
+                    <li><a href="iconen.html">Iconen</a></li>
+                    <li><a href="#Illustraties">Illustraties</a></li>
+                    <li>
+                        <button type="button" class="more-menu-button" aria-expanded="false">Meer <span class="material-symbols-outlined arrow-down">keyboard_arrow_down</span></button>
+                        <ul class="more-options">
+                            <li><a href="#Doe-mee">Doe mee</a></li>
+                            <li><a href="#Rechtenvrij">Rechtenvrij</a></li>
+                            <li><a href="#credits">Credits</a></li>
+                            <li><a class="github" href="https://github.com/OpenGemeenten/Iconenset/">GitHub</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main-content">
+            <section class="icons-hero">
+                <div class="hero-content">
+                    <h1>Een iconenset, open en rechtenvrij, voor elke gemeentelijke website.</h1>
+                    <p> Ontwikkeld door OpenGemeenten en gemeente Veenendaal. Bedoeld voor toptaken, formulieren en navigatie op overheidssites — in vier varianten zodat het altijd past bij jouw ontwerp. </p>
+                
+                
+                    <div class="search-bar">
+                        <span class="search-icon material-symbols-outlined"> search </span>
+                        <input type="search" id="search-input" name="search" placeholder="Zoek een icoon">
+                        <label for="search-input" class="visually-hidden">Zoek een icoon</label>
+                    </div>
+                </div>
+                
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <span class="material-symbols-outlined">accessibility</span>
+                        <h2>Toegankelijk</h2>
+                        <p>Duidelijk en bruikbaar voor zoveel mogelijk inwoners.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="material-symbols-outlined">code</span>
+                        <h2>Open source</h2>
+                        <p>Vrij te gebruiken, aan te passen en te delen.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="material-symbols-outlined">handshake</span>
+                        <h2>Samenwerken</h2>
+                        <p>Ontwikkeld samen met gemeenten en de publieke sector.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="material-symbols-outlined">verified</span>
+                        <h2>Betrouwbaar</h2>
+                        <p>Consistente beeldtaal voor gemeentelijke dienstverlening.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="icons-main">
+                <div class="filters">
+                    <fieldset>
+                        <legend>Categorie</legend>
+                        <button class="show-all-categories" type="button">Alles</button>
+
+                        <div>
+                            <input type="checkbox" id="wonen-en-omgeving" name="categorie" value="wonen-en-omgeving" />
+                            <label for="wonen-en-omgeving">Wonen en omgeving</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="afval-en-milieu" name="categorie" value="afval-en-milieu"/>
+                            <label for="afval-en-milieu">Afval en milieu</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="zorg-en-ondersteuning" name="categorie" value="zorg-en-ondersteuning"/>
+                            <label for="zorg-en-ondersteuning">Zorg en ondersteuning</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="werk-en-inkomen" name="categorie" value="werk-en-inkomen"/>
+                            <label for="werk-en-inkomen">Werk en inkomen</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="gemeente-en-contact" name="categorie" value="gemeente-en-contact"/>
+                            <label for="gemeente-en-contact">Gemeente en contact</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Variant</legend>
+                        
+                        <div>
+                            <input type="radio" id="regular" name="variant" value="regular" checked/>
+                            <label for="regular">Regular</label>
+                        </div>
+                        
+                        <div>
+                            <input type="radio" id="line" name="variant" value="line" />
+                            <label for="line">Line</label>
+                        </div>
+
+                        <div>
+                            <input type="radio" id="fill" name="variant" value="fill"/>
+                            <label for="fill">Fill</label>
+                        </div>
+
+                        <div>
+                            <input type="radio" id="diapositive" name="variant" value="diapositive"/>
+                            <label for="diapositive">Diapositive</label>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <dialog class="filter-dialog" aria-labelledby="filter-dialog-title">
+                    <div class="filter-dialog-header">
+                        <button type="button" class="back-to-filters-button" hidden>Terug naar filters</button>
+                        <h2 id="filter-dialog-title">Filters</h2>
+                        <button type="button" class="close-dialog">Sluit filters</button>
+                    </div>
+
+                    <div class="filter-dialog-options">
+                        <button type="button" class="category-button">Categorie</button>
+                        <button type="button" class="variant-button">Variant</button>
+                    </div>
+
+                    <div class="filter-dialog-content" hidden></div>
+                    <button type="button" class="show-results-button">Toon resultaten</button>
+                </dialog>
+
+                <div class="results">
+                    <div class="results-bar">
+                        <p> 250 iconen gevonden</p>
+                        <button type="button" class="filter-button">Filters</button>
+                        <div class="sort-options">
+                            <label for="sort-select">Sorteren op</label>
+                    
+                            <select name="sort" id="sort-select">
+                                <option value="name-asc">Alfabetisch (A-Z)</option>
+                                <option value="name-desc">Alfabetisch (Z-A)</option>
+                                <option value="newest">Meest recent</option>
+                            </select>   
+                        </div>
+                    </div>
+                    
+                    <div class="icons-grid">   
+                            <a href="detailpagina.html" class="icon-card">
+                                <img src="Iconenset-master/Svg/Regular/Paspoort.svg" alt="">
+                                <h2>Paspoort</h2>  
+                            </a>
+
+                            <a href="detailpagina.html" class="icon-card">
+                                <img src="Iconenset-master/Svg/Regular/Verhuizen.svg" alt="">
+                                <h2>Verhuizen</h2>  
+                            </a>
+
+                            <a href="detailpagina.html" class="icon-card">
+                                <img src="Iconenset-master/Svg/Regular/Aanmelden.svg" alt="">
+                                <h2>Aanmelden</h2>  
+                            </a>
+
+                            <a href="detailpagina.html" class="icon-card">
+                                <img src="Iconenset-master/Svg/Regular/Afval.svg" alt="">
+                                <h2>Afval</h2>  
+                            </a>
+                    </div>
+                        <nav class="pagination">
+                        <ul>
+                            <li><button type="button" disabled>Vorige</button></li>
+                            <li><button type="button" class="active">1</button></li>
+                            <li><button type="button">2</button></li>
+                            <li><button type="button">3</button></li>
+                            <li><button type="button">4</button></li>
+                            <li><button type="button">5</button></li>
+                            <li><button type="button">Volgende</button></li>
+                        </ul>
+                    </nav>
+                </div> 
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-about">
+            <img class="logo-footer" src="assets/logo.svg" alt="Gemeenteniconen">
+            <h3>Over de iconen</h3>
+                <p>Deze set is een initiatief van OpenGemeenten en wordt doorlopend aangevuld door gemeenten en overheidsinstanties. </p> 
+            </div>
+            
+            <div class="footer-discover">
+                <h3>Ontdek</h3> 
+                <ul>
+                    <li> <a href="iconen.html">Iconen</a></li>
+                    <li><a href="#Illustraties">Illustraties</a></li>
+                    <li><a href="#Doe-mee">Doe mee</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-info">
+                <h3>OpenGemeenten</h3>
+                <ul>
+                    <li><a href="https://www.opengemeenten.nl/">opengemeenten.nl</a></li>
+                    <li><a href="#Rechtenvrij">Rechtenvrij</a></li>
+                    <li><a href="#credits">Credits</a></li>
+                    <li><a class="github" href="https://github.com/OpenGemeenten/Iconenset/">GitHub</a></li>
+                </ul>
+            </div>
+                
+            <div class="footer-contact">
+                <h3>Samen maken we de set beter</h3>
+                <p class="footer-contact-text">Mis je een icoon of heb je een vraag? Laat het ons weten.</p>
+                <p class="mail-link"><a href="mailto:hallo@opengemeenten.nl">hallo@opengemeenten.nl</a></p>
+                <p class="contact-link"><a href="https://www.opengemeenten.nl/contact">Contact met OpenGemeenten</a></p>
+            </div>
+        </footer>
+    </body>
+</html>
+
+
+

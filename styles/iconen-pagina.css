@@ -1,0 +1,67 @@
+/* Hero iconenpagina */
+.icons-hero {
+    padding-block: 32px 40px;
+    display: grid;
+    gap: 24px;     
+
+    @media (width >= 64em) {
+        grid-template-columns: 1fr 1.5fr;
+    }
+
+    .hero-content {
+        p {
+            font-size: 14px;
+            line-height: normal;
+            margin: 0;
+            margin-bottom: 24px;
+            max-width: none;
+        }
+
+        @media (width >= 64em) {
+            h1 {
+                margin-top: 0;
+            }
+        }
+
+        .search-bar {
+            background-color: white;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            border: 1px solid var(--accent-color-light);
+            padding:  5px 0px 5px 10px;
+            border-radius: 14px;
+            
+            &:focus-within {
+                outline: 1px solid var(--accent-color);
+            }
+
+            #search-input {
+                border: none;
+                max-width: none;
+                background-color: transparent;
+
+                &:focus {
+                    outline: none;
+                }
+            }
+        }
+    }
+
+    .feature-cards {
+        @media (width >=64em) {
+            align-items: stretch;
+
+            .feature-card {
+                grid-template-rows: auto auto;
+                align-content: center;
+
+                p {
+                    min-height: 66px;
+                }
+            }
+        }
+    
+    }
+}
+

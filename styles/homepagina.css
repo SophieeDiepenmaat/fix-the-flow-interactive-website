@@ -1,0 +1,162 @@
+
+/* Hero */
+.home-hero {
+    padding-block: 24px 40px;
+
+    h1 {
+        font-weight: 700;
+        line-height: 40px;
+    }
+
+    p {
+        line-height: 24px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        line-height: 20px;
+
+        /* Grotere telefoons */
+        @media (width >= 360px) {
+            gap: 16px;
+        }
+    }
+
+    a {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 48px;
+        box-sizing: border-box;
+        padding-inline: 1em;
+        text-decoration: none;
+        border-radius: 12px;
+        white-space: nowrap;
+    }
+
+    .primary-button {
+        background-color: var(--accent-color);
+        color: white;
+
+        &:hover {
+            background-color: var(--accent-color-light);
+        }
+    }
+
+    .secondary-button {
+        background-color: var(--background);
+        border: 1px solid var(--accent-color-light);
+
+        &:hover {
+            background-color: var(--accent-color-light);
+        }
+    }
+
+    /* Grotere telefoons */
+    @media (width >= 360px) {
+        .hero-buttons {
+            gap: 16px;
+        }
+    }
+}
+
+/* Wat zoek je */
+.content-section {
+    background-color: var(--background);
+    padding-block: 32px 40px;
+
+    p {
+        line-height: 22px;
+        margin: 0;
+        margin-bottom: 24px;
+    }
+
+    .content-cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+
+        h3 {
+            font-weight: 700;
+            line-height: 26px;
+            margin: 0;
+        }
+
+        p {
+            line-height: 22px;
+            margin: 0;
+        }
+
+        a {
+            font-weight: 600;
+            line-height: 20px;
+            color: var(--accent-color);
+
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            text-decoration: none;
+
+            &:hover {
+                color: var(--accent-color-light);
+            }
+        }
+
+        .material-symbols-outlined {
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        /* Tablet */
+        @media (width >= 768px) {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    .content-card {
+        border: 1px solid var(--accent-color-light);
+        border-radius: 18px;
+        padding: 24px;
+        background-color: var(--background);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+
+        img {
+            width: auto;
+            height: 180px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        p {
+            max-width: none;
+        }
+
+        @media (width >= 1024px) {
+            img {
+                height: 240px;
+            }
+        }
+    }
+}
+
+/* Waarom gemeenteniconen */
+.features-section {
+    padding-block: 32px 40px;
+    background-color: #F6F3F9;
+
+    & > p {
+        line-height: normal;
+        margin: 0;
+        margin-bottom: 24px;
+    }
+
+    .feature-cards {
+        /* Desktop */
+        @media (width >= 1024px) {
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+        }
+    }
+}
