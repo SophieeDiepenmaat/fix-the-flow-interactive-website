@@ -114,6 +114,12 @@ header {
         border-top: none;
         border-radius: 0 0 4px 4px; 
         box-shadow: var(--shadow);
+        min-width: 100px;
+
+        &.show {
+            display: flex;
+            flex-direction: column;
+        }
 
         a {
            padding: 10px 8px;
@@ -121,6 +127,7 @@ header {
            &:hover {
             background-color: var(--accent-color-lighter);
             color: var(--accent-color);
+            font-weight: bold;
            }
         }
         
@@ -156,6 +163,11 @@ header {
         gap: 1px;
         border-radius: 4px 4px 0 0;
         padding: 8px 16px;
+        min-width: 100px;
+
+        &:hover {
+            color: black;
+        }
         
 
         @media (width >= 64em) {
