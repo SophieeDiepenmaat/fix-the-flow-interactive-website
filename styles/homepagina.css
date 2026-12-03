@@ -41,16 +41,18 @@
 
         &:hover {
             background-color: var(--accent-color-light);
+            color: black;
         }
     }
 
     .secondary-button {
-        background-color: var(--background);
+        background-color: var(--accent-color-lighter);
         border: 1px solid var(--accent-color-light);
 
         &:hover {
-            background-color: var(--accent-color-light);
-        }
+            background-color: rgb(219, 189, 224);
+            color: black;
+        } 
     }
 
     /* Grotere telefoons */
