@@ -52,6 +52,7 @@ fetch('categories.json')
                             });
 
                             if(selectedCategories.length === 0 || matchesCategory === true) {
+                                let iconListItem = document.createElement('li');
                                 let iconCard = document.createElement('a');
                                 let iconImage = document.createElement('img');
                                 let iconTitle = document.createElement('h2');
@@ -66,8 +67,9 @@ fetch('categories.json')
 
                                 iconCard.appendChild(iconImage);
                                 iconCard.appendChild(iconTitle);
-
-                                iconsGrid.appendChild(iconCard);
+                                iconListItem.appendChild(iconCard);
+                                iconsGrid.appendChild(iconListItem);
+                                
                                 iconCount++;
                             } 
                         }   

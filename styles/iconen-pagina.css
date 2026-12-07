@@ -173,6 +173,9 @@
             justify-content: center;
             grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr) minmax(0px, 1fr);
             gap: 1em;
+            padding: 0;
+            margin: 0;
+            list-style: none;
 
             .icon-card {
                 background-color: white;
@@ -182,8 +185,10 @@
                 flex-direction: column;
                 align-items: center;
                 gap: 12px;
-                padding: 18px;
+                padding: 18px 10px;
                 text-decoration: none;
+                height: 100%;
+                box-sizing: border-box;
 
                 img {
                     background-color: var(--accent-color-lighter);
@@ -194,9 +199,12 @@
                 }
 
                 h2 {
-                    font-size: 18px;
+                    font-size: 16px;
                     margin: 0; 
-                    line-height: 24px;                   
+                    line-height: 22px;
+                    text-align: center;
+                    overflow-wrap: anywhere; 
+                    hyphens: auto;                  
                 }
             }
         }
