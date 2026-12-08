@@ -18,108 +18,121 @@ let selectedCategories = [];
 
 let resultsCount = document.querySelector('.results-bar > p');
 
-fetch('categories.json')
-    .then(function(response) {
-        return response.json();
-    })
+let searchTerm = "";
+let searchInput = document.querySelector('#search-input');
 
-    .then(function(categories) {
-        fetch('Iconenset-master/Translations/nl.Icons.xlf')
-            .then(function(response) {
-                return response.text();
-            })
-    
-            .then(function(text) {
-                let parser = new DOMParser();
-                let xmlDocument = parser.parseFromString(text, 'text/xml');
+if(iconsGrid !== null) {
+    fetch('categories.json')
+        .then(function(response) {
+            return response.json();
+        })
 
-                let icons = xmlDocument.querySelectorAll('trans-unit');
-
-                let renderIcons = function() {
-                    iconsGrid.textContent = "";
-                    
-                    let iconCount = 0;
-
-                    icons.forEach(function(icon) {
-                        let iconId = icon.getAttribute("id");
-                        let iconName = icon.querySelector("target").textContent;
-                        
-                        let iconCategories = categories[iconId];
-
-                        if (iconId !== 'identifier') {
-                            let matchesCategory = selectedCategories.some(function(category) {
-                                return iconCategories.includes(category);
-                            });
-
-                            if(selectedCategories.length === 0 || matchesCategory === true) {
-                                let iconListItem = document.createElement('li');
-                                let iconCard = document.createElement('a');
-                                let iconImage = document.createElement('img');
-                                let iconTitle = document.createElement('h2');
-
-                                iconCard.classList.add('icon-card');
-                                iconCard.setAttribute('href', 'detailpagina.html');
-
-                                iconImage.setAttribute('src', 'Iconenset-master/Svg/' + selectedVariant + '/' + iconId + '.svg');
-                                iconImage.setAttribute('alt', '');
-
-                                iconTitle.textContent = iconName;
-
-                                iconCard.appendChild(iconImage);
-                                iconCard.appendChild(iconTitle);
-                                iconListItem.appendChild(iconCard);
-                                iconsGrid.appendChild(iconListItem);
-                                
-                                iconCount++;
-                            } 
-                        }   
-                    })
-
-                    resultsCount.textContent = iconCount + " iconen gevonden";
-                }
-        
-                renderIcons();
-
-                variantOptions.forEach(function(variantOption) {
-                    variantOption.addEventListener('change', function() {
-                        selectedVariant = variantOption.value;
-                        renderIcons();
-                    })
+        .then(function(categories) {
+            fetch('Iconenset-master/Translations/nl.Icons.xlf')
+                .then(function(response) {
+                    return response.text();
                 })
+        
+                .then(function(text) {
+                    let parser = new DOMParser();
+                    let xmlDocument = parser.parseFromString(text, 'text/xml');
 
-                categoryOptions.forEach(function(categoryOption) {
-                    categoryOption.addEventListener('change', function() {
-                        if (categoryOption !== allCategories && categoryOption.checked === true) {
-                            allCategories.checked = false;
-                        } 
+                    let icons = xmlDocument.querySelectorAll('trans-unit');
 
-                        if(categoryOption === allCategories && categoryOption.checked === true){
-                            categoryOptions.forEach(function(option) {
-                                if(option !== allCategories) {
-                                    option.checked = false;
+                    let renderIcons = function() {
+                        iconsGrid.textContent = "";
+                        
+                        let iconCount = 0;
+
+                        icons.forEach(function(icon) {
+                            let iconId = icon.getAttribute("id");
+                            let iconName = icon.querySelector("target").textContent;
+                            
+                            let iconCategories = categories[iconId];
+
+                            if (iconId !== 'identifier') {
+                                let matchesCategory = selectedCategories.some(function(category) {
+                                    return iconCategories.includes(category);
+                                });
+
+                                let matchesSearch = iconName.toLowerCase().includes(searchTerm.toLowerCase());
+
+                                if((selectedCategories.length === 0 || matchesCategory === true) && matchesSearch === true) {
+                                    let iconListItem = document.createElement('li');
+                                    let iconCard = document.createElement('a');
+                                    let iconImage = document.createElement('img');
+                                    let iconTitle = document.createElement('h2');
+
+                                    iconCard.classList.add('icon-card');
+                                    iconCard.setAttribute('href', 'detailpagina.html');
+
+                                    iconImage.setAttribute('src', 'Iconenset-master/Svg/' + selectedVariant + '/' + iconId + '.svg');
+                                    iconImage.setAttribute('alt', '');
+
+                                    iconTitle.textContent = iconName;
+
+                                    iconCard.appendChild(iconImage);
+                                    iconCard.appendChild(iconTitle);
+                                    iconListItem.appendChild(iconCard);
+                                    iconsGrid.appendChild(iconListItem);
+                                    
+                                    iconCount++;
+                                } 
+                            }   
+                        })
+
+                        resultsCount.textContent = iconCount + " iconen gevonden";
+                    }
+            
+                    renderIcons();
+
+                    variantOptions.forEach(function(variantOption) {
+                        variantOption.addEventListener('change', function() {
+                            selectedVariant = variantOption.value;
+                            renderIcons();
+                        })
+                    })
+
+                    categoryOptions.forEach(function(categoryOption) {
+                        categoryOption.addEventListener('change', function() {
+                            if (categoryOption !== allCategories && categoryOption.checked === true) {
+                                allCategories.checked = false;
+                            } 
+
+                            if(categoryOption === allCategories && categoryOption.checked === true){
+                                categoryOptions.forEach(function(option) {
+                                    if(option !== allCategories) {
+                                        option.checked = false;
+                                    }
+                                })
+                            }
+
+                            let checkedCategories = document.querySelectorAll('input[name="categorie"]:checked');
+
+                            if(checkedCategories.length === 0) {
+                                allCategories.checked = true;
+                            }
+
+                            selectedCategories = [];
+
+                            checkedCategories.forEach(function(checkedCategorie) {
+                                if(checkedCategorie !== allCategories){
+                                    selectedCategories.push(checkedCategorie.value);
                                 }
                             })
-                        }
-
-                        let checkedCategories = document.querySelectorAll('input[name="categorie"]:checked');
-
-                        if(checkedCategories.length === 0) {
-                            allCategories.checked = true;
-                        }
-
-                        selectedCategories = [];
-
-                        checkedCategories.forEach(function(checkedCategorie) {
-                            if(checkedCategorie !== allCategories){
-                                selectedCategories.push(checkedCategorie.value);
-                            }
+                            console.log(selectedCategories);
+                            renderIcons();
                         })
-                        console.log(selectedCategories);
-                        renderIcons();
                     })
-                })
-            });
+
+                    searchInput.addEventListener('input', function() {
+                        searchTerm = searchInput.value;
+                        console.log(searchTerm);
+                        renderIcons();
+                    });  
+                });
     });
+}
 
 
 
