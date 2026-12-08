@@ -231,7 +231,7 @@ main > section {
         display: grid;
         grid-template-columns: auto 1fr;
         grid-template-rows: auto 1fr;
-        padding: 10px;
+        padding: 16px;
         column-gap: 10px;
         row-gap: 0px;
     }
@@ -241,8 +241,8 @@ main > section {
         background-color: var(--accent-color-lighter);
         border-radius: 50%;
         border: none;
-        width: 48px;
-        height: 48px;
+        width: 40px;
+        height: 40px;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -268,13 +268,13 @@ main > section {
         }
 
         @media (width >= 360px) {
-            line-height: 26px;
-            font-size: 20px;
+            line-height: 22px;
+            font-size: 16px;
         }
     }
 
     p {
-        line-height: 22px;
+        line-height: 20px;
         margin: 0;
         font-size: 14px;
         margin-top: 8px;
