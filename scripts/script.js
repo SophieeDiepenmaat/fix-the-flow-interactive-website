@@ -21,6 +21,9 @@ let resultsCount = document.querySelector('.results-bar > p');
 let searchTerm = "";
 let searchInput = document.querySelector('#search-input');
 
+let selectedSort = "name-asc";
+let sortSelect = document.querySelector('#sort-select');
+
 if(iconsGrid !== null) {
     fetch('categories.json')
         .then(function(response) {
@@ -37,12 +40,23 @@ if(iconsGrid !== null) {
                     let parser = new DOMParser();
                     let xmlDocument = parser.parseFromString(text, 'text/xml');
 
-                    let icons = xmlDocument.querySelectorAll('trans-unit');
+                    let icons = Array.from(xmlDocument.querySelectorAll('trans-unit'));
 
                     let renderIcons = function() {
                         iconsGrid.textContent = "";
                         
                         let iconCount = 0;
+
+                        icons.sort(function(a, b) {
+                            let nameA = a.querySelector("target").textContent;
+                            let nameB = b.querySelector("target").textContent;
+
+                            if(selectedSort === "name-asc") {
+                                return nameA.localeCompare(nameB);
+                            } else {
+                                return nameB.localeCompare(nameA);
+                            }
+                        })
 
                         icons.forEach(function(icon) {
                             let iconId = icon.getAttribute("id");
@@ -127,9 +141,14 @@ if(iconsGrid !== null) {
 
                     searchInput.addEventListener('input', function() {
                         searchTerm = searchInput.value;
-                        console.log(searchTerm);
                         renderIcons();
-                    });  
+                    }) 
+
+                    sortSelect.addEventListener('change', function() {
+                        selectedSort = sortSelect.value;
+                        renderIcons();
+                        console.log(selectedSort);
+                    })
                 });
     });
 }

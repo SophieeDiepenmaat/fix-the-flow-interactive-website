@@ -102,9 +102,33 @@
                 padding-inline: 10px;
                 border: 1px solid var(--accent-color-light);
                 border-radius: 14px;
+                appearance: base-select;
 
                 &:focus-visible {
                     outline: 2px solid var(--accent-color);
+                }
+
+                &:open {
+                    border-radius: 14px 14px 0 0;
+                }
+
+                &::picker(select) {
+                    appearance: base-select;
+                    background-color: white;
+                    border: 1px solid var(--accent-color-light);
+                    border-top: none;
+                    border-radius: 0 0 4px 4px;
+                    box-shadow: var(--shadow);
+                }
+
+                option {
+                    padding: 10px 8px;
+
+                    &:hover, &:focus-visible {
+                        background-color: var(--accent-color-lighter);
+                        color: var(--accent-color);
+                        font-weight: bold;
+                    }
                 }
             }
         }
