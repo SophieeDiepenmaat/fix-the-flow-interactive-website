@@ -24,6 +24,10 @@ let searchInput = document.querySelector('#search-input');
 let selectedSort = "name-asc";
 let sortSelect = document.querySelector('#sort-select');
 
+let currentPage = 1;
+let iconsPerPage = 9;
+let pagination = document.querySelector('.pagination > ul');
+
 if(iconsGrid !== null) {
     fetch('categories.json')
         .then(function(response) {
@@ -46,6 +50,7 @@ if(iconsGrid !== null) {
                         iconsGrid.textContent = "";
                         
                         let iconCount = 0;
+                        let filteredIcons = [];
 
                         icons.sort(function(a, b) {
                             let nameA = a.querySelector("target").textContent;
@@ -72,27 +77,40 @@ if(iconsGrid !== null) {
                                 let matchesSearch = iconName.toLowerCase().includes(searchTerm.toLowerCase());
 
                                 if((selectedCategories.length === 0 || matchesCategory === true) && matchesSearch === true) {
-                                    let iconListItem = document.createElement('li');
-                                    let iconCard = document.createElement('a');
-                                    let iconImage = document.createElement('img');
-                                    let iconTitle = document.createElement('h2');
-
-                                    iconCard.classList.add('icon-card');
-                                    iconCard.setAttribute('href', 'detailpagina.html');
-
-                                    iconImage.setAttribute('src', 'Iconenset-master/Svg/' + selectedVariant + '/' + iconId + '.svg');
-                                    iconImage.setAttribute('alt', '');
-
-                                    iconTitle.textContent = iconName;
-
-                                    iconCard.appendChild(iconImage);
-                                    iconCard.appendChild(iconTitle);
-                                    iconListItem.appendChild(iconCard);
-                                    iconsGrid.appendChild(iconListItem);
-                                    
+                                    filteredIcons.push(icon);
                                     iconCount++;
                                 } 
                             }   
+                        })
+
+                        console.log(filteredIcons);
+
+                        let startIndex = (currentPage -1) * iconsPerPage;
+                        let endIndex = iconsPerPage + startIndex;
+                        let pageIcons = filteredIcons.slice(startIndex, endIndex);
+
+                        console.log(pageIcons);
+
+                        pageIcons.forEach(function(icon) {
+                            let iconId = icon.getAttribute("id");
+                            let iconName = icon.querySelector("target").textContent;
+                            let iconListItem = document.createElement('li');
+                            let iconCard = document.createElement('a');
+                            let iconImage = document.createElement('img');
+                            let iconTitle = document.createElement('h2');
+
+                            iconCard.classList.add('icon-card');
+                            iconCard.setAttribute('href', 'detailpagina.html');
+
+                            iconImage.setAttribute('src', 'Iconenset-master/Svg/' + selectedVariant + '/' + iconId + '.svg');
+                            iconImage.setAttribute('alt', '');
+
+                            iconTitle.textContent = iconName;
+
+                            iconCard.appendChild(iconImage);
+                            iconCard.appendChild(iconTitle);
+                            iconListItem.appendChild(iconCard);
+                            iconsGrid.appendChild(iconListItem);
                         })
 
                         resultsCount.textContent = iconCount + " iconen gevonden";
