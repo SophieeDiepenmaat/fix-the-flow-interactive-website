@@ -97,7 +97,7 @@ if(iconsGrid !== null) {
                             let iconListItem = document.createElement('li');
                             let iconCard = document.createElement('a');
                             let iconImage = document.createElement('img');
-                            let iconTitle = document.createElement('h2');
+                            let iconTitle = document.createElement('h3');
 
                             iconCard.classList.add('icon-card');
                             iconCard.setAttribute('href', 'detailpagina.html');

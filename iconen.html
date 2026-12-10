@@ -49,42 +49,44 @@
                     <p> Ontwikkeld door OpenGemeenten en gemeente Veenendaal. Bedoeld voor toptaken, formulieren en navigatie op overheidssites — in vier varianten zodat het altijd past bij jouw ontwerp. </p>
                 
                 
-                    <div class="search-bar">
+                    <search class="search-bar">
                         <span class="search-icon material-symbols-outlined"> search </span>
                         <input type="search" id="search-input" name="search" placeholder="Zoek een icoon">
                         <label for="search-input" class="visually-hidden">Zoek een icoon</label>
-                    </div>
+                    </search>
                 </div>
-                
-                <div class="feature-cards">
-                    <div class="feature-card">
+        
+                <ul class="feature-cards">
+                    <li class="feature-card">
                         <span class="material-symbols-outlined">accessibility</span>
                         <h2>Toegankelijk</h2>
                         <p>Duidelijk en bruikbaar voor zoveel mogelijk inwoners.</p>
-                    </div>
+                    </li>
 
-                    <div class="feature-card">
+                    <li class="feature-card">
                         <span class="material-symbols-outlined">code</span>
                         <h2>Open source</h2>
                         <p>Vrij te gebruiken, aan te passen en te delen.</p>
-                    </div>
+                    </li>
 
-                    <div class="feature-card">
+                    <li class="feature-card">
                         <span class="material-symbols-outlined">handshake</span>
                         <h2>Samenwerken</h2>
                         <p>Ontwikkeld samen met gemeenten en de publieke sector.</p>
-                    </div>
+                    </li>
 
-                    <div class="feature-card">
+                    <li class="feature-card">
                         <span class="material-symbols-outlined">verified</span>
                         <h2>Betrouwbaar</h2>
                         <p>Consistente beeldtaal voor gemeentelijke dienstverlening.</p>
-                    </div>
-                </div>
+                    </li>
+                </ul>
             </section>
             
             <section class="icons-main">
-                <div class="filters">
+                <h2 class="visually-hidden">Iconenoverzicht</h2>
+
+                <form class="filters">
                     <fieldset>
                         <legend>Categorie</legend>
                         <div>
@@ -142,7 +144,7 @@
                             <label for="diapositive">Diapositive</label>
                         </div>
                     </fieldset>
-                </div>
+                </form>
 
                 <dialog class="filter-dialog" aria-labelledby="filter-dialog-title">
                     <div class="filter-dialog-header">
@@ -192,37 +194,37 @@
         </main>
 
         <footer>
-            <div class="footer-about">
-            <img class="logo-footer" src="assets/logo.svg" alt="Gemeenteniconen">
-            <h3>Over de iconen</h3>
+            <section class="footer-about">
+                <img class="logo-footer" src="assets/logo.svg" alt="Gemeenteniconen">
+                <h2>Over de iconen</h2>
                 <p>Deze set is een initiatief van OpenGemeenten en wordt doorlopend aangevuld door gemeenten en overheidsinstanties. </p> 
-            </div>
+            </section>
             
-            <div class="footer-discover">
-                <h3>Ontdek</h3> 
+            <nav class="footer-discover">
+                <h2>Ontdek</h2> 
                 <ul>
                     <li> <a href="iconen.html">Iconen</a></li>
                     <li><a href="#Illustraties">Illustraties</a></li>
                     <li><a href="#Doe-mee">Doe mee</a></li>
                 </ul>
-            </div>
+            </nav>
 
-            <div class="footer-info">
-                <h3>OpenGemeenten</h3>
+            <nav class="footer-info">
+                <h2>OpenGemeenten</h2>
                 <ul>
                     <li><a href="https://www.opengemeenten.nl/">opengemeenten.nl</a></li>
                     <li><a href="#Rechtenvrij">Rechtenvrij</a></li>
                     <li><a href="#credits">Credits</a></li>
                     <li><a class="github" href="https://github.com/OpenGemeenten/Iconenset/">GitHub</a></li>
                 </ul>
-            </div>
+            </nav>
                 
-            <div class="footer-contact">
-                <h3>Samen maken we de set beter</h3>
+            <section class="footer-contact">
+                <h2>Samen maken we de set beter</h2>
                 <p class="footer-contact-text">Mis je een icoon of heb je een vraag? Laat het ons weten.</p>
                 <p class="mail-link"><a href="mailto:hallo@opengemeenten.nl">hallo@opengemeenten.nl</a></p>
                 <p class="contact-link"><a href="https://www.opengemeenten.nl/contact">Contact met OpenGemeenten</a></p>
-            </div>
+            </section>
         </footer>
     </body>
 </html>

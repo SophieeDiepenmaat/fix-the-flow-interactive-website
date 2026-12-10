@@ -217,6 +217,9 @@ main > section {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 .feature-card {
@@ -226,6 +229,7 @@ main > section {
     display: flex;
     flex-direction: column;
     align-items: center;
+    margin: 0;
     
     @media (width >= 48em) {
         display: grid;
@@ -307,7 +311,7 @@ footer {
         padding-inline: 80px;;
     }
 
-    h3 {
+    h2 {
         font-size: 18px;
         font-weight: 700;
         line-height: 26px;
@@ -356,12 +360,12 @@ footer {
         }
     }
 
-    .footer-about h3 {
+    .footer-about h2 {
         margin-bottom: 12px;
     }
 
-    .footer-discover h3,
-    .footer-info h3 {
+    .footer-discover h2,
+    .footer-info h2 {
         margin-bottom: 19px;
     }
 
