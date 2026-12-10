@@ -48,6 +48,7 @@ if(iconsGrid !== null) {
 
                     let renderIcons = function() {
                         iconsGrid.textContent = "";
+                        pagination.textContent = "";
                         
                         let iconCount = 0;
                         let filteredIcons = [];
@@ -85,11 +86,13 @@ if(iconsGrid !== null) {
 
                         console.log(filteredIcons);
 
+                        let totalPages = Math.ceil(filteredIcons.length / iconsPerPage);
                         let startIndex = (currentPage -1) * iconsPerPage;
                         let endIndex = iconsPerPage + startIndex;
                         let pageIcons = filteredIcons.slice(startIndex, endIndex);
 
                         console.log(pageIcons);
+                        console.log(totalPages);
 
                         pageIcons.forEach(function(icon) {
                             let iconId = icon.getAttribute("id");
@@ -113,7 +116,73 @@ if(iconsGrid !== null) {
                             iconsGrid.appendChild(iconListItem);
                         })
 
-                        resultsCount.textContent = iconCount + " iconen gevonden";
+                        if (iconCount === 1) {
+                            resultsCount.textContent = iconCount + " icoon gevonden";
+                        } else {
+                            resultsCount.textContent = iconCount + " iconen gevonden";
+                        }
+
+                        let startPage = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
+                        let endPage = Math.min(startPage + 4, totalPages);
+
+                        let previousListItem = document.createElement('li');
+                        let previousButton = document.createElement('button');
+
+                        previousButton.textContent = "Vorige";
+                        previousButton.setAttribute('type', 'button');
+
+                        if(currentPage === 1) {
+                            previousButton.disabled = true;
+                        }
+
+                        previousListItem.appendChild(previousButton);
+                        pagination.appendChild(previousListItem);
+
+                        previousButton.addEventListener('click', function() {
+                            currentPage--;
+                            renderIcons();
+                        })
+
+                        for(let pageNumber = startPage; pageNumber <= endPage; pageNumber++) {
+                            let pageListItem = document.createElement('li');
+                            let pageButton = document.createElement('button');
+
+                            pageButton.textContent = pageNumber;
+                            pageButton.setAttribute('type', 'button');
+
+                            if(pageNumber === currentPage) {
+                                pageButton.classList.add("active");
+                            }
+                            
+                            pageButton.addEventListener('click', function() {
+                                currentPage = pageNumber;
+                                renderIcons();
+                            })
+                           
+                            pageListItem.appendChild(pageButton);
+                            pagination.appendChild(pageListItem);
+
+                            
+                            console.log(pageNumber);
+                        }
+
+                        let nextListItem = document.createElement('li');
+                        let nextButton = document.createElement('button');
+
+                        nextButton.textContent = "Volgende";
+                        nextButton.setAttribute('type', 'button');
+
+                        if(currentPage >= totalPages) {
+                            nextButton.disabled = true;
+                        }
+
+                        nextListItem.appendChild(nextButton);
+                        pagination.appendChild(nextListItem);
+
+                        nextButton.addEventListener('click', function() {
+                            currentPage++;
+                            renderIcons();
+                        })
                     }
             
                     renderIcons();
@@ -121,6 +190,7 @@ if(iconsGrid !== null) {
                     variantOptions.forEach(function(variantOption) {
                         variantOption.addEventListener('change', function() {
                             selectedVariant = variantOption.value;
+                            currentPage = 1;
                             renderIcons();
                         })
                     })
@@ -153,17 +223,20 @@ if(iconsGrid !== null) {
                                 }
                             })
                             console.log(selectedCategories);
+                            currentPage = 1;
                             renderIcons();
                         })
                     })
 
                     searchInput.addEventListener('input', function() {
                         searchTerm = searchInput.value;
+                        currentPage = 1;
                         renderIcons();
                     }) 
 
                     sortSelect.addEventListener('change', function() {
                         selectedSort = sortSelect.value;
+                        currentPage = 1;
                         renderIcons();
                         console.log(selectedSort);
                     })
