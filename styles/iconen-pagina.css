@@ -126,16 +126,26 @@
             font-family: var(--font-body);
             color: var(--primary-text);
             font-weight: bold;
-            font-size: 18px;
+            font-size: 16px;
             margin: 0;
+
+            @media (width >= 64em) {
+                font-size: 18px;
+            }
         }
     }
 
     .sort-options {
         display: flex;
         align-items: center;
-        gap: 1em;
+        gap: 8px;
         white-space: nowrap;
+        font-size: 14px;
+
+        @media (width >= 64em) {
+            gap: 1em;
+            font-size: 16px;
+        }
 
         #sort-select {
             width: auto;
@@ -143,6 +153,7 @@
             border: 1px solid var(--accent-color-light);
             border-radius: 14px;
             appearance: base-select;
+            font-size: inherit;
 
             &:focus-visible {
                 outline: 2px solid var(--accent-color);
