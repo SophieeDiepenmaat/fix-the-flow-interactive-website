@@ -49,6 +49,9 @@ andere variant selecteren.
 
 ## Kenmerken
 
+Voor mijn website heb ik HTML, CSS en JavaScript gebruikt. Hieronder
+leg ik per techniek uit wat ik ermee heb gedaan.
+
 ### HTML
 
 Bij het maken van mijn website heb ik geprobeerd om zoveel mogelijk
